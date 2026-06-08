@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAJU Hub - The Underworld</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://accounts.msappproxy.net/msam/Accounts.Proxy.js" defer></script>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <div class="float-item pencil"></div>
+        <div class="float-item book"></div>
+        <div class="float-item chip"></div>
+        <div class="float-item biscuit"></div>
+        <div class="float-item laptop"></div>
+    </div>
+
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay active">
+        <!-- Replace the .login-container div with this enhanced version -->
+        <div class="login-container">
+            <div class="login-header">
+                <h1 class="underworld-logo">🌑 MAJU Hub</h1>
+                <p class="login-subtitle">The Underworld</p>
+            </div>
+    
+    <!-- Name Input Section -->
+    <div id="nameInputSection" class="name-input-section">
+        <div class="input-group">
+            <input type="text" id="userNameInput" placeholder="" maxlength="30" required>
+            <label for="userNameInput">👻 Your Underworld Name</label>
+        </div>
+        <div class="semester-selector">
+            <select id="userSemester">
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 4">Semester 4</option>
+                <option value="Semester 5" selected>Semester 5</option>
+                <option value="Semester 6">Semester 6</option>
+                <option value="Semester 7">Semester 7</option>
+                <option value="Final Year">Final Year</option>
+            </select>
+        </div>
+        <button id="enterUnderworldBtn" class="enter-underworld-btn">
+            👻 Enter The Underworld
+        </button>
+    </div>
+
+    <!-- Microsoft Login (Fallback) -->
+        <div id="microsoftSection" class="microsoft-section hidden">
+            <button id="microsoftLogin" class="microsoft-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="#fff" d="M22.56 12.25a11.45 11.45 0 01-2.87 6.3h-1.49c.07-.29.14-.58.14-.88 0-3.41-2.55-6.12-5.86-6.71v-.97c0-.57-.02-1.13-.05-1.69v-.81c4.49-.56 8.09 2.54 8.24 7.43zM11 18.17h3.98c1.08 0 2.16-.27 3.09-.78l-.99-1.68c-.36-.07-.73-.11-1.13-.11H11v2.57zm-.09-4.04h-.46c-3.16 0-5.71 2.19-5.71 4.88 0 2.6 2.43 4.67 5.71 4.67h4.67c1.06 0 2.11-.27 3.04-.78l-.99-1.68c-.36-.07-.73-.11-1.13-.11h-4.59c-1.81 0-3.28-1.01-3.99-2.65l1.97-3.39h2.1l.9 1.63h3.11l.9-1.63h2.09l.86-1.55H9.21l-.9 1.63h2.89l-1.55 2.69z"/>
+                </svg>
+                Continue with Microsoft (@jinnah.edu)
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="app-container hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div id="customLogo" class="custom-logo-placeholder">
+                        <img height="100%"
+                        width="100%"
+                         id="appLogo" src="MAJU hub.png" alt="MAJU Hub logo" class="app-logo">
+                    </div>
+                </div>
+                <div class="header-title">
+                    <h1>MAJU Hub</h1>
+                    <span class="tagline">The Underworld</span>
+                </div>
+                <div class="user-profile">
+                    <img id="userAvatar" src="https://via.placeholder.com/40/8B008B/FFFFFF?text=👻" alt="User">
+                    <span id="userName">Ghost Student</span>
+                    <button id="logoutBtn" class="logout-btn">👋</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav">
+            <button class="nav-btn active" data-section="feed">📱 Social Feed</button>
+            <button class="nav-btn" data-section="hustle">💼 Hustle Market</button>
+        </nav>
+
+        <!-- Social Feed Section -->
+        <section id="feedSection" class="app-section active">
+            <div class="section-header">
+                <h2>📱 Social Feed</h2>
+                <button class="post-btn" id="newPostBtn">✨ New Post</button>
+            </div>
+            <div class="feed-container" id="socialFeed">
+                <!-- Posts will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Hustle Market Section -->
+        <section id="hustleSection" class="app-section">
+            <div class="section-header">
+                <h2>💼 Hustle Market</h2>
+                <div class="section-actions">
+                    <p class="section-subtitle">Find skills, share skills, get connected</p>
+                    <button class="post-btn" id="becomeHustlerBtn">Become a Hustler</button>
+                </div>
+            </div>
+            <div class="hustle-grid" id="hustleMarket">
+                <!-- Hustle cards will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- New Post Modal -->
+        <div id="postModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>✨ Create New Post</h3>
+                    <button class="close-btn" id="closePostModal">&times;</button>
+                </div>
+                <form id="postForm" class="post-form">
+                    <textarea id="postText" placeholder="What's happening in the Underworld? 👻" maxlength="500"></textarea>
+                    <div class="post-media">
+                        <input type="file" id="postImage" accept="image/*">
+                        <button type="button" id="recordVoice">🎤 Voice Note</button>
+                    </div>
+                    <div class="post-actions">
+                        <button type="submit" class="submit-post">Post to Underworld</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="hustlerModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🚀 Become a Hustler</h3>
+                    <button class="close-btn" id="closeHustlerModal">&times;</button>
+                </div>
+                <form id="hustlerForm" class="post-form hustler-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <input type="text" id="hustlerName" placeholder="Your name" required>
+                            <label for="hustlerName">Your Name</label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <select id="hustlerSemester">
+                                <option value="Semester 1">Semester 1</option>
+                                <option value="Semester 2">Semester 2</option>
+                                <option value="Semester 3">Semester 3</option>
+                                <option value="Semester 4">Semester 4</option>
+                                <option value="Semester 5">Semester 5</option>
+                                <option value="Semester 6">Semester 6</option>
+                                <option value="Semester 7">Semester 7</option>
+                                <option value="Final Year">Final Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <textarea id="hustlerSkills" placeholder="" rows="4" required></textarea>
+                            <label for="hustlerSkills">Skills / Services</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-post">Join as Hustler</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+      <script src="sw.js"></script>
+</body>
+</html>
